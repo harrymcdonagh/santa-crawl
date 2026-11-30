@@ -23,13 +23,13 @@ To regenerate the map, run `pip install shapely networkx` and then `python scrip
 - **Coordinates:** the map uses a flat projection. `x = (lon - 0.636) * 26176.5`, `y = (51.552 - lat) * 42071.4`, where 1 unit is about 2.6 m.
 - **Scroll timeline:** the page is a tall stack of invisible spacers over a fixed stage.
   - **Intro:** `introspace` is 340vh, and its scroll progress `P` from 0 to 1 drives the cracker, the bang, the title and the fall.
-  - **Pubs:** there are 13 `.slot` spacers, one per pub plus one for the bus. Inside a slot, its own progress `u` from 0 to 1 drives everything:
+  - **Pubs:** there are 12 `.slot` spacers, one per pub. Inside a slot, its own progress `u` from 0 to 1 drives everything:
     - card rises in: `u` 0 to 0.08
     - mini Santa pops up and hands over the pint: `u` 0.06 to 0.35
     - he drinks while the sleigh flies to the next pub: `u` 0.45 to 0.92
     - card drops away: `u` 0.93 to 1
   - **End:** `outro` progress `O` fades in the whole-route overview and the final card.
-- **Performance:** the street map is a big SVG drawn once at a fixed pixel size and moved with `translate3d`. Don't animate its `viewBox`, because that repaints every street on every frame.
+- **Performance:** the street map is a big SVG drawn once at a fixed pixel size and moved with `translate3d`. Don't animate its `viewBox`, because that repaints every street on every frame. The streets (`#basemap`) and the moving parts (`#map`: route, pins, Santa) are two separate SVGs stacked in the same container. Keep them apart, because changing anything inside the streets SVG makes the browser re-record every street.
 
 ## Moving it to Next.js
 
