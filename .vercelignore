@@ -1,0 +1,8 @@
+node_modules
+.next
+perf
+assets
+reference
+data/roads.json
+data/land.json
+*.tsbuildinfo

@@ -188,6 +188,8 @@ frag.append(f'<rect x="-3000" y="-3000" width="9000" height="7000" fill="var(--l
 for k, col in [('park', '#d5e8c4'), ('pitch', '#c3dfae'), ('wood', '#a9cf98'), ('water', '#9cc6de')]:
     if k in cls: frag.append(f'<path d="{"".join(cls[k])}" fill="{col}"/>')
 frag.append(f'<path d="{sea_d}" fill="var(--sea)" fill-rule="evenodd"/>')
+# open water south of the world box, so zoomed-out views don't show land under the estuary
+frag.append('<rect x="-3000" y="1425" width="9000" height="6000" fill="var(--sea)"/>')
 for k, col in [('wet', '#4f7488'), ('beach', '#f3dfb0')]:
     if k in cls: frag.append(f'<path d="{"".join(cls[k])}" fill="{col}"/>')
 frag.append(f'<path d="{coast_d}" fill="none" stroke="#f1d9a8" stroke-width="5" stroke-linejoin="round"/>')
