@@ -119,8 +119,8 @@ for e in roads:
 # ---------- route ----------
 stops = [('The Last Post', .71295, 51.53651), ('The Alex', .71095, 51.53498), ('The Hamlet Court', .69350, 51.53862),
          ('The Craftsman', .69482, 51.54047), ('The Trading Room', .68809, 51.54486), ('The Broker', .66201, 51.54302),
-         ('Mariners Court', .66012, 51.54176), ('The Broadway', .65548, 51.54141), ('Ye Olde Smack', .65127, 51.53981),
-         ('The Mayflower', .65161, 51.53982), ('The Peterboat', .64928, 51.54040), ('The Crooked Billet', .64819, 51.54079)]
+         ('Mariners Court', .66012, 51.54176), ('The Broadway', .65548, 51.54141), ('The Mayflower', .65161, 51.53982),
+         ('Ye Olde Smack', .65127, 51.53981), ('The Peterboat', .64928, 51.54040), ('The Crooked Billet', .64819, 51.54079)]
 nodes = list(G.nodes)
 NP = {n: P(*n) for n in nodes}
 def snap(lon, lat):

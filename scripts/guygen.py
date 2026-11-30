@@ -63,12 +63,12 @@ def guy(i):
     o.append('<ellipse class="md" cx="121" cy="89" rx="3.5" ry="4.5" fill="#2a0a0e" style="opacity:0"/>')
     # hat tilts, then gets battered
     ht = round(d * 26, 1)
-    if i >= 8:
-        o.append('<path d="M101 70 Q99 50 115 50 Q120 43 128 49 Q141 45 147 60 Q149 66 147 72 Q141 61 131 61 l-4 -5 l-4 6 l-6 -5 l-5 6 Q105 60 101 70 Z" fill="#6b3f1e"/><path d="M124 50 q-2 -9 5 -12 M131 49 q4 -7 10 -6 M116 51 q-6 -6 -3 -12" stroke="#6b3f1e" stroke-width="3" stroke-linecap="round" fill="none"/>')
     if i >= 9:
+        o.append('<path d="M101 70 Q99 50 115 50 Q120 43 128 49 Q141 45 147 60 Q149 66 147 72 Q141 61 131 61 l-4 -5 l-4 6 l-6 -5 l-5 6 Q105 60 101 70 Z" fill="#6b3f1e"/><path d="M124 50 q-2 -9 5 -12 M131 49 q4 -7 10 -6 M116 51 q-6 -6 -3 -12" stroke="#6b3f1e" stroke-width="3" stroke-linecap="round" fill="none"/>')
+    if i >= 10:
         if i >= 5: o.append('<text class="hic" x="152" y="22">hic!</text>')
         return o
-    o.append('<g class="hatfall">' if i == 8 else '<g>')
+    o.append('<g class="hatfall">' if i == 9 else '<g>')
     o.append(f'<g transform="rotate({ht} 124 60)">')
     if i >= 10:
         o.append('<path d="M100 64 Q104 30 128 24 Q138 30 134 38 Q146 44 150 58 L148 62 Z" fill="#a50d25"/><path d="M134 38 Q142 52 158 56" stroke="#a50d25" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="118" cy="44" r="3" fill="#7a0a1a"/><path d="M126 30 l4 5 l-5 2" stroke="#2a0a0e" stroke-width="1.2" fill="none"/>')
