@@ -71,7 +71,7 @@ h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;margin:0;line-heigh
 
 .flow{position:relative;z-index:2;pointer-events:none}
 .introspace{height:340vh}
-.slot{height:135vh}
+.slot{height:80vh}
 .slots{padding-top:20vh}
 .outro{height:210vh;padding:90vh max(4vw,16px) 3vh}
 .outro-in{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
@@ -345,10 +345,10 @@ const intro = p => {
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const drawGuy = (g, u) => {
-  const up = ss(.06, .14, u) * (1 - ss(.27, .35, u));
+  const up = ss(.05, .12, u) * (1 - ss(.22, .29, u));
   g.san.setAttribute('transform', `translate(0 ${((1 - up) * 95).toFixed(1)})`);
-  const xfer = ss(.15, .25, u), t = ss(.45, .92, u), lvl = 1 - t;
-  const sx = 70, sy = 136 + (1 - ss(.06, .14, u)) * 95;
+  const xfer = ss(.12, .2, u), t = ss(.33, .9, u), lvl = 1 - t;
+  const sx = 70, sy = 136 + (1 - ss(.05, .12, u)) * 95;
   const raise = ss(0, .18, t);
   let px = lerp(lerp(sx, 86, xfer), 88.5, raise), py = lerp(lerp(sy, 148, xfer), 93, raise);
   const a = xfer < 1 ? 0 : ss(0, .2, t) * 35 + t * 45, r = a * Math.PI / 180;
@@ -363,7 +363,7 @@ const drawGuy = (g, u) => {
   const drinking = t > .1 && t < .995;
   g.eo.style.opacity = drinking ? 0 : 1; g.ec.style.opacity = drinking ? 1 : 0;
   g.ms.style.opacity = drinking ? 0 : 1; g.md.style.opacity = drinking ? 1 : 0;
-  if (g.hat) { const h = ss(.4, .62, u); g.hat.setAttribute('transform', `translate(${(-40 * h).toFixed(1)} ${(190 * h * h).toFixed(1)}) rotate(${(-80 * h).toFixed(1)} 124 60)`); }
+  if (g.hat) { const h = ss(.3, .5, u); g.hat.setAttribute('transform', `translate(${(-40 * h).toFixed(1)} ${(190 * h * h).toFixed(1)}) rotate(${(-80 * h).toFixed(1)} 124 60)`); }
 };
 const render = () => {
   raf = 0;
@@ -374,7 +374,7 @@ const render = () => {
   const c = cards[k], nxt = cards[k + 1];
   let f;
   if (!nxt) f = c.at;
-  else f = c.at + ss(.45, .92, u) * (nxt.at - c.at);
+  else f = c.at + ss(.33, .9, u) * (nxt.at - c.at);
   if (P < 1) f = 0;
   cards.forEach((cd, i) => {
     let op = 0, ty = 40;
