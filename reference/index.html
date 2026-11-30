@@ -177,7 +177,7 @@ h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;margin:0;line-heigh
 <div class="conf" id="conf" aria-hidden="true"></div>
 <div class="bang" id="bang" aria-hidden="true">BANG!</div>
 <div class="flyout" id="flyout" aria-hidden="true"><svg viewBox="0 -24 250 134"><use href="#sleigh"/></svg></div>
-<div class="ttl" id="ttl"><h1>Santa Crawl 2026</h1><p class="date">Christmas Eve</p><p>1pm, The Last Post</p></div>
+<div class="ttl" id="ttl"><h1>Santa Crawl 2026</h1><p class="date">Christmas Eve</p><p>The Last Post</p></div>
 <div class="hint" id="hint"><b>You've got a cracker</b>Scroll to pull it<span></span></div>
 </div>
 
@@ -204,7 +204,7 @@ h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;margin:0;line-heigh
 <div class="introspace" id="introspace"></div>
 <div class="slots" id="slots"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
 <div class="outro" id="outro"><div class="outro-in">
-<section class="final"><h2>Same again?</h2><p class="when">Christmas Eve. 1pm. The Last Post.</p></section></div></div>
+<section class="final"><h2>Same again?</h2><p class="when">Christmas Eve. The Last Post.</p></section></div></div>
 </main>
 
 <script>
@@ -399,7 +399,7 @@ const render = () => {
     if (lab >= 0) { const s = stops[lab]; plabel.textContent = s.n; plabel.setAttribute('x', s.x.toFixed(0)); plabel.setAttribute('y', (s.y + 27).toFixed(0)); }
     else plabel.textContent = '';
   }
-  now.textContent = O > .5 ? 'Christmas Eve, 1pm' : isOn ? `${near + 1} · ${stops[near].n}` : (f > 4 && f < 5 ? 'On the bus' : 'Flying to the next pub');
+  now.textContent = O > .5 ? 'Christmas Eve' : isOn ? `${near + 1} · ${stops[near].n}` : (f > 4 && f < 5 ? 'On the bus' : 'Flying to the next pub');
   /* camera: whole pixels, translate only */
   const ax = .5, ay = phone() ? .32 : .34;
   const tx = Math.round(W * ax - (p[0] - X0) * S0), ty = Math.round(H * ay - (p[1] - Y0) * S0);
